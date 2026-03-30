@@ -1,4 +1,7 @@
-package com.craftinginterpreters.lox;
+package com.lox;
+
+import com.lox.scanner.Scanner;
+import com.lox.scanner.Token;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -53,7 +56,7 @@ public class Lox {
         }
     }
 
-    static void error(int line, String message) {
+    public static void error(int line, String message) {
         report(line, "", message);
     }
 

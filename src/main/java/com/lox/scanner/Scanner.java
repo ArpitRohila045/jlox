@@ -1,11 +1,14 @@
-package com.craftinginterpreters.lox;
+package com.lox.scanner;
+
+import com.lox.Lox;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.craftinginterpreters.lox.TokenType.*;
+import static com.lox.scanner.TokenType.*;
+
 
 public class Scanner {
     private final String source;
@@ -15,7 +18,7 @@ public class Scanner {
     private int start = 0;
     // The current points at the character currently being considered
     private int current = 0;
-    // The line points to the current line being scanned
+    // The line points to the current line being scanned, current = '\n'
     private int line = 1;
 
     private static final Map<String, TokenType> keywords;
@@ -40,11 +43,11 @@ public class Scanner {
         keywords.put("while",  WHILE);
     }
 
-    Scanner(String source){
+    public Scanner(String source){
         this.source = source;
     }
 
-    List<Token> scanTokens(){
+    public List<Token> scanTokens(){
         while (!isAtEnd()){
             start = current;
             scanToken();
@@ -99,6 +102,7 @@ public class Scanner {
                 string();
                 break;
             default:
+                // int a = 78; int , a , = , 78 <token type, literal value, lexeme, location> 78
                 if(isDigit(c)){
                     number();
                 }else if(isAlpha(c)){
@@ -189,6 +193,7 @@ public class Scanner {
     }
 
     private void number(){
+        // 45.78
         while(isDigit(peek())) advance();
 
         if(peek() == '.' && isDigit(peekNext())) {
