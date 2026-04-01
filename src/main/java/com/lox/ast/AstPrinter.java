@@ -14,7 +14,7 @@ public class AstPrinter implements Expr.Visitor<String> {
      * The entry point for printing. It initiates the recursive
      * traversal of the expression tree.
      */
-    String print(Expr expr) {
+    public String print(Expr expr) {
         return expr.accept(this);
     }
 

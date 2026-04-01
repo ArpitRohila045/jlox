@@ -9,7 +9,7 @@ import com.lox.scanner.Token;
  * (like printing, evaluating, or type-checking) without modifying the
  * individual expression subclasses.
  */
-abstract class Expr {
+public abstract class Expr {
 
     /**
      * Dispatches the expression to the appropriate visitor method.
@@ -33,8 +33,8 @@ abstract class Expr {
     /**
      * Represents a binary operation like addition (1 + 2) or logic (true == false).
      */
-    static class Binary extends Expr {
-        Binary(Expr left, Token operator, Expr right) {
+    public static class Binary extends Expr {
+        public Binary(Expr left, Token operator, Expr right) {
             this.left = left;
             this.operator = operator;
             this.right = right;
@@ -54,8 +54,8 @@ abstract class Expr {
      * Represents an expression wrapped in parentheses: (expression).
      * This is used solely to affect the precedence of operations.
      */
-    static class Grouping extends Expr {
-        Grouping(Expr expression) {
+    public static class Grouping extends Expr {
+        public Grouping(Expr expression) {
             this.expression = expression;
         }
 
@@ -71,8 +71,8 @@ abstract class Expr {
      * Represents a literal value like a Number (123), String ("hello"),
      * Boolean (true), or null (nil).
      */
-    static class Literal extends Expr {
-        Literal(Object value) {
+    public static class Literal extends Expr {
+        public Literal(Object value) {
             this.value = value;
         }
 
@@ -87,8 +87,8 @@ abstract class Expr {
     /**
      * Represents a unary operation like negation (-5) or logical not (!true).
      */
-    static class Unary extends Expr {
-        Unary(Token operator, Expr right) {
+    public static class Unary extends Expr {
+        public Unary(Token operator, Expr right) {
             this.operator = operator;
             this.right = right;
         }

@@ -1,7 +1,11 @@
 package com.lox;
 
+import com.lox.ast.AstPrinter;
+import com.lox.ast.Expr;
+import com.lox.parser.Parser;
 import com.lox.scanner.Scanner;
 import com.lox.scanner.Token;
+import com.lox.scanner.TokenType;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -51,9 +55,13 @@ public class Lox {
         Scanner scanner = new Scanner(source);
         List<Token> tokens = scanner.scanTokens();
 
-        for(Token token : tokens){
-            System.out.println(token);
-        }
+        Parser parser = new Parser(tokens);
+        Expr expr = parser.parse();
+
+        // Stop if there was a syntax error.
+        if (hadError) return;
+
+        System.out.println(new AstPrinter().print(expr));
     }
 
     public static void error(int line, String message) {
@@ -64,5 +72,13 @@ public class Lox {
         System.err.println(
                 "[line " + line + "] Error" + where + ": " + message);
         hadError = true;
+    }
+
+    public static void error(Token token, String message) {
+        if (token.type == TokenType.EOF) {
+            report(token.line, " at end", message);
+        } else {
+            report(token.line, " at '" + token.lexeme + "'", message);
+        }
     }
 }

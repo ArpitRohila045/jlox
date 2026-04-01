@@ -9,7 +9,6 @@ import java.util.Map;
 
 import static com.lox.scanner.TokenType.*;
 
-
 public class Scanner {
     private final String source;
     private final List<Token> tokens = new ArrayList<>();
