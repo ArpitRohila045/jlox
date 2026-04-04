@@ -17,13 +17,13 @@ public abstract class Expr {
      * @param visitor The visitor implementation to execute.
      * @return        The result of the visitor's operation.
      */
-    abstract <R> R accept(Visitor<R> visitor);
+    abstract public <R> R accept(Visitor<R> visitor);
 
     /**
      * Interface for operations that can be performed on the AST.
      * Every new operation on expressions must implement this interface.
      */
-    interface Visitor<R> {
+    public interface Visitor<R> {
         R visitBinaryExpr(Binary expr);
         R visitGroupingExpr(Grouping expr);
         R visitLiteralExpr(Literal expr);
@@ -41,13 +41,13 @@ public abstract class Expr {
         }
 
         @Override
-        <R> R accept(Visitor<R> visitor) {
+        public <R> R accept(Visitor<R> visitor) {
             return visitor.visitBinaryExpr(this);
         }
 
-        final Expr left;      // The left operand
-        final Token operator; // The operator token (e.g., PLUS, MINUS)
-        final Expr right;     // The right operand
+        public final Expr left;      // The left operand
+        public final Token operator; // The operator token (e.g., PLUS, MINUS)
+        public final Expr right;     // The right operand
     }
 
     /**
@@ -60,11 +60,11 @@ public abstract class Expr {
         }
 
         @Override
-        <R> R accept(Visitor<R> visitor) {
+        public <R> R accept(Visitor<R> visitor) {
             return visitor.visitGroupingExpr(this);
         }
 
-        final Expr expression; // The inner expression being grouped
+        public final Expr expression; // The inner expression being grouped
     }
 
     /**
@@ -77,11 +77,11 @@ public abstract class Expr {
         }
 
         @Override
-        <R> R accept(Visitor<R> visitor) {
+        public <R> R accept(Visitor<R> visitor) {
             return visitor.visitLiteralExpr(this);
         }
 
-        final Object value; // The raw Java value (Double, String, Boolean, or null)
+        public final Object value; // The raw Java value (Double, String, Boolean, or null)
     }
 
     /**
@@ -94,11 +94,11 @@ public abstract class Expr {
         }
 
         @Override
-        <R> R accept(Visitor<R> visitor) {
+        public <R> R accept(Visitor<R> visitor) {
             return visitor.visitUnaryExpr(this);
         }
 
-        final Token operator; // The operator token (e.g., BANG, MINUS)
-        final Expr right;      // The operand the operator acts upon
+        public final Token operator; // The operator token (e.g., BANG, MINUS)
+        public final Expr right;      // The operand the operator acts upon
     }
 }
