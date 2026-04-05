@@ -21,7 +21,19 @@ public class Parser {
     }
 
     private Expr expression() {
-        return equality();
+        return ternary();
+    }
+    
+    private Expr ternary() {
+        Expr expr = equality();
+
+        if (match(Q_MARK)) {
+            Expr thenBranch = expression();   // middle: full expression, highest precedence
+            consume(COLON, "Expect ':' after then-branch of ternary expression.");
+            Expr elseBranch = ternary();      // recurse for right-associativity
+            return new Expr.Ternary(expr, thenBranch, elseBranch);
+        }
+        return expr;
     }
 
     private Expr equality(){

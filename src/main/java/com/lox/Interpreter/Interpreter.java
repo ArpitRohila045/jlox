@@ -73,6 +73,17 @@ public class Interpreter implements Expr.Visitor<Object>{
         return null;
     }
 
+    @Override
+    public Object visitTernaryExpr(Expr.Ternary expr) {
+        Object condition = evaluate(expr.condition);
+    
+        if (isTruthy(condition)) {
+            return evaluate(expr.thenBranch);
+        } else {
+            return evaluate(expr.elseBranch);
+        }
+    }
+
     private Object evaluate(Expr expr){
         return  expr.accept(this);
     }

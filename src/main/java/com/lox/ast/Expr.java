@@ -28,6 +28,7 @@ public abstract class Expr {
         R visitGroupingExpr(Grouping expr);
         R visitLiteralExpr(Literal expr);
         R visitUnaryExpr(Unary expr);
+        R visitTernaryExpr(Ternary expr);
     }
 
     /**
@@ -100,5 +101,23 @@ public abstract class Expr {
 
         public final Token operator; // The operator token (e.g., BANG, MINUS)
         public final Expr right;      // The operand the operator acts upon
+    }
+
+
+    public static class Ternary extends Expr {
+        public Ternary(Expr condition, Expr thenBranch, Expr elseBranch) {
+            this.condition  = condition;
+            this.thenBranch = thenBranch;
+            this.elseBranch = elseBranch;
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitTernaryExpr(this);
+        }
+
+        public final Expr condition;
+        public final Expr thenBranch;
+        public final Expr elseBranch;
     }
 }
